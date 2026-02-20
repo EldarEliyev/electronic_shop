@@ -1,0 +1,33 @@
+{% load static %}
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="{% static 'electronics_shops/css/irsad.css' %}">
+  {% now "Y" as year %}
+  <title>Elektronika Dükanı</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">İrşad - Elektronika</div>
+      <div class="actions">
+        <form method="get" action="{% url 'device_list' %}" class="search-form">
+          <input name="q" class="search" placeholder="Axtar..." value="{{ request.GET.q|default:'' }}">
+          <button type="submit" class="search-btn">Axtar</button>
+        </form>
+        <a class="cart" href="#">🛒</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">© {{ now.year }} Elektronika Dükanı</div>
+  </footer>
+</body>
+</html>

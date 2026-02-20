@@ -1,0 +1,9 @@
+{% extends 'electronics_shops/base.html' %}
+{% block content %}
+  <h2>Məhsulu Sil</h2>
+  <p>Həqiqətən silmək istəyirsiniz? <strong>{{ device.name }}</strong></p>
+  <form method="post">{% csrf_token %}
+    <button type="submit">Bəli, sil</button>
+    <a href="{% url 'device_list' %}">Xeyr</a>
+  </form>
+{% endblock %}

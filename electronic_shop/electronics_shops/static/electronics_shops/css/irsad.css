@@ -1,0 +1,71 @@
+/* Basic styles inspired by İrşad look: yellow accents, clean cards */
+:root{
+  --accent:#ffcf3f;
+  --muted:#6b6b6b;
+  --green:#27ae60;
+  --card-bg:#fff;
+}
+body{font-family:Arial,Helvetica,sans-serif;background:#f5f5f7;margin:0;color:#222}
+.header-inner{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#fff;border-bottom:1px solid #eee}
+.brand{font-weight:700;color:#2b2b2b}
+.search{padding:8px;border-radius:4px;border:1px solid #ddd}
+.hero{padding:20px;background:linear-gradient(90deg,#fff7e6,#fff)}
+.hero-inner{display:flex;justify-content:space-between;gap:20px}
+.promo-box{background:var(--accent);padding:12px;border-radius:8px;color:#000;font-weight:700}
+.products{padding:20px}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.device-card{background:var(--card-bg);border-radius:8px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,0.06);display:flex;flex-direction:column}
+.device-image img{width:100%;height:160px;object-fit:cover}
+.device-body{padding:12px}
+.device-name{font-size:1rem;margin:0 0 6px}
+.device-brand{color:var(--muted);font-size:0.9rem;margin-bottom:8px}
+.device-prices{display:flex;align-items:center;gap:10px}
+.original-price{color:var(--muted);text-decoration:line-through}
+.discounted-price{color:var(--green);font-weight:800;font-size:1.1rem}
+.normal-price{color:#111;font-weight:700}
+.discount-badge{background:#ff5a5f;color:#fff;padding:4px 6px;border-radius:6px;font-weight:700;font-size:0.85rem}
+.device-actions{margin-top:12px;display:flex;gap:8px}
+.btn{background:var(--accent);padding:8px 10px;border-radius:6px;text-decoration:none;color:#000;font-weight:700}
+.btn-secondary{border:1px solid #ddd;padding:8px 10px;border-radius:6px;text-decoration:none;color:#333}
+.site-footer{padding:12px 20px;background:#fff;border-top:1px solid #eee;margin-top:30px}
+@media(max-width:720px){.hero-inner{flex-direction:column}.device-image img{height:140px}}
+
+/* Card control buttons (create/edit/delete) */
+.card-controls{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:8px}
+.device-card{position:relative}
+.card-controls .control{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid #eee;text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,0.08);transition:transform .15s ease,box-shadow .15s ease}
+.card-controls .control:hover{transform:translateY(-4px);box-shadow:0 6px 14px rgba(0,0,0,0.12)}
+.card-controls .create{background:var(--accent);color:#000}
+.card-controls .edit{background:#fff1c9;color:#333}
+.card-controls .delete{background:#ff6b6b;color:#fff}
+
+/* Header search form tweaks */
+.search-form{display:flex;align-items:center;gap:8px}
+.search{padding:8px;border-radius:6px;border:1px solid #ddd}
+.search-btn{background:transparent;border:1px solid #ddd;padding:6px 8px;border-radius:6px}
+
+/* small animation for create action on hover */
+.card-controls .create:hover{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+
+/* Form styles */
+.form-section{padding:24px}
+.form-container{background:#fff;padding:20px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.form-grid{display:grid;grid-template-columns:1fr 320px;gap:20px}
+.col-side{border-left:1px solid #f1f1f1;padding-left:16px}
+.label{display:block;margin:10px 0 6px;font-weight:700}
+.form-control{width:100%;padding:8px;border:1px solid #e3e3e3;border-radius:6px}
+.form-control:focus{outline:none;box-shadow:0 0 0 3px rgba(255,207,63,0.12)}
+.form-control-file{width:100%;padding:6px}
+.two-cols{display:flex;gap:12px}
+.two-cols > div{flex:1}
+.form-check{margin-top:12px}
+.form-check-label{margin-left:8px}
+.image-preview{margin-top:10px;height:180px;background:#fafafa;border:1px dashed #eee;display:flex;align-items:center;justify-content:center;border-radius:6px}
+.image-preview img{max-width:100%;max-height:100%;object-fit:contain}
+.form-actions{margin-top:14px;display:flex;gap:10px}
+.btn{display:inline-block;padding:10px 14px;border-radius:8px;text-decoration:none}
+.btn.primary{background:var(--accent);color:#000;font-weight:700}
+.btn.secondary{border:1px solid #ddd;color:#333}
+
+@media(max-width:900px){.form-grid{grid-template-columns:1fr}.col-side{border-left:none;padding-left:0}}

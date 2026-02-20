@@ -1,0 +1,25 @@
+{% extends 'electronics_shops/base.html' %}
+{% block content %}
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <h1>Endirimlər və Yeni Təkliflər</h1>
+      <p>Bütün məhsullarda xüsusi kampaniyalar - orijinal qiymət xəttlə çəkilərək endirimli qiymət göstərilir.</p>
+    </div>
+    <div class="hero-right">
+      <div class="promo-box">Endirimlər 18 ayadək faizsiz</div>
+    </div>
+  </div>
+</section>
+
+<section class="products">
+  <div class="products-grid">
+    {% for device in devices %}
+      {% include 'electronics_shops/device_card.html' with device=device %}
+    {% empty %}
+      <p>Məhsul tapılmadı.</p>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}

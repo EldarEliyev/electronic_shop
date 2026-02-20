@@ -1,0 +1,31 @@
+<article class="device-card">
+  <div class="device-image">
+    {% if device.image %}
+      <img src="{{ device.image.url }}" alt="{{ device.name }}">
+    {% else %}
+      <div class="placeholder">Şəkil yoxdur</div>
+    {% endif %}
+  </div>
+  <div class="device-body">
+    <h3 class="device-name">{{ device.name }}</h3>
+    <div class="device-brand">{{ device.brand }}</div>
+    <div class="device-prices">
+      {% if device.has_discount %}
+        <div class="original-price">{{ device.price }} AZN</div>
+        <div class="discounted-price">{{ device.discounted_price }} AZN</div>
+        <div class="discount-badge">-{{ device.discount_percent }}%</div>
+      {% else %}
+        <div class="normal-price">{{ device.price }} AZN</div>
+      {% endif %}
+    </div>
+    <div class="device-actions">
+      <a class="btn" href="#">Səbətə at</a>
+      <a class="btn-secondary" href="{% url 'device_list' %}">Ətraflı</a>
+    </div>
+  </div>
+  <div class="card-controls">
+    <a title="Yarat" class="control create" href="{% url 'create_device' %}">✚</a>
+    <a title="Yenilə" class="control edit" href="{% url 'update_device' device.id %}">✎</a>
+    <a title="Sil" class="control delete" href="{% url 'delete_device' device.id %}">🗑</a>
+  </div>
+</article>

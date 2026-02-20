@@ -1,0 +1,92 @@
+{% extends 'electronics_shops/base.html' %}
+{% block content %}
+  <section class="form-section">
+    <div class="form-container">
+      <h2>Yeni Məhsul Yarat</h2>
+      <form method="post" enctype="multipart/form-data" class="device-form">
+        {% csrf_token %}
+        <div class="form-grid">
+          <div class="col-main">
+            <label class="label">Name</label>
+            {{ form.name }}
+
+            <label class="label">Description</label>
+            {{ form.description }}
+
+            <div class="row two-cols">
+              <div>
+                <label class="label">Brand</label>
+                {{ form.brand }}
+              </div>
+              <div>
+                <label class="label">Category</label>
+                {{ form.category }}
+              </div>
+            </div>
+
+            <div class="row two-cols">
+              <div>
+                <label class="label">Price (AZN)</label>
+                {{ form.price }}
+              </div>
+              <div>
+                <label class="label">Discount %</label>
+                {{ form.discount_percent }}
+              </div>
+            </div>
+
+            <div class="row two-cols">
+              <div>
+                <label class="label">Stock count</label>
+                {{ form.stock_count }}
+              </div>
+              <div>
+                <label class="label">Power (W)</label>
+                {{ form.power }}
+              </div>
+            </div>
+
+            <label class="label">Color</label>
+            {{ form.color }}
+
+            <label class="label">Warranty date</label>
+            {{ form.warranty_months }}
+
+            <div class="form-check">
+              {{ form.is_available }} <span class="form-check-label">Available for sale</span>
+            </div>
+          </div>
+
+          <aside class="col-side">
+            <label class="label">Upload image</label>
+            {{ form.image }}
+            <div id="preview" class="image-preview">Şəkil görünüşü</div>
+            <div class="form-actions">
+              <button type="submit" class="btn primary">Yadda saxla</button>
+              <a href="{% url 'device_list' %}" class="btn secondary">Geri</a>
+            </div>
+          </aside>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    // Image preview for file input
+    (function(){
+      const input = document.querySelector('.form-control-file');
+      const preview = document.getElementById('preview');
+      if(!input) return;
+      input.addEventListener('change', function(e){
+        const file = this.files && this.files[0];
+        if(!file) { preview.innerText = 'Şəkil görünüşü'; return; }
+        const reader = new FileReader();
+        reader.onload = function(ev){
+          preview.innerHTML = '<img src="'+ev.target.result+'" alt="preview">';
+        }
+        reader.readAsDataURL(file);
+      });
+    })();
+  </script>
+
+{% endblock %}
